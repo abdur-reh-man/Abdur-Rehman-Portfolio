@@ -454,14 +454,22 @@ h3 {
     border-color: var(--rule);
 }
 
+.hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
 .hero-visual {
     grid-column: 2;
-    align-self: start;
-    margin-top: 6px;
+    grid-row: 2;
+    margin-top: 28px;
+    border-top: 1px solid var(--line);
 }
 
 .hero-portrait {
-    margin: 0 0 28px;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 6px 0 0;
     aspect-ratio: 4 / 5;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -475,10 +483,6 @@ h3 {
     height: 100%;
     object-fit: cover;
     object-position: center 16%;
-}
-
-.hero-portrait + .intel-panel {
-    border-top: 1px solid var(--line);
 }
 
 .intel-panel {
@@ -1038,32 +1042,14 @@ h3 {
         color: var(--accent);
     }
 
-    .hero-layout,
     .about-layout,
     .contact-layout {
         grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        padding-right: calc(var(--hero-avatar) + 20px);
-    }
-
     .hero-layout {
-        --hero-avatar: clamp(88px, 15vw, 120px);
-    }
-
-    .hero-portrait {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: var(--hero-avatar);
-        margin: 0;
-        aspect-ratio: 1 / 1;
-        border-radius: 50%;
-    }
-
-    .hero-portrait img {
-        object-position: center 14%;
+        grid-template-columns: minmax(0, 1fr) clamp(180px, 31vw, 250px);
+        column-gap: 32px;
     }
 
     .about-layout {
@@ -1081,14 +1067,10 @@ h3 {
     }
 
     .hero-visual {
-        grid-column: 1;
+        grid-column: 1 / -1;
         width: 100%;
         max-width: 460px;
         margin-top: 40px;
-    }
-
-    .hero-portrait + .intel-panel {
-        border-top: 1px solid var(--line);
     }
 
     .proof-strip {
@@ -1138,7 +1120,20 @@ h3 {
         grid-template-columns: 1fr;
     }
 
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-portrait {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 92px;
+        margin: 0;
+    }
+
     .hero h1 {
+        padding-right: 112px;
         font-size: 2.4rem;
     }
 
